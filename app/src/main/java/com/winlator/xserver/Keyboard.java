@@ -1,11 +1,7 @@
 package com.winlator.xserver;
 
 import android.view.KeyEvent;
-
 import androidx.collection.ArraySet;
-
-import com.winlator.inputcontrols.ExternalController;
-
 import java.util.ArrayList;
 
 public class Keyboard {
@@ -22,7 +18,6 @@ public class Keyboard {
 
     public interface OnKeyboardListener {
         void onKeyPress(byte keycode, int keysym);
-
         void onKeyRelease(byte keycode);
     }
 
@@ -94,12 +89,10 @@ public class Keyboard {
     }
 
     public boolean onKeyEvent(KeyEvent event) {
-        if (ExternalController.isGameController(event.getDevice())) return false;
-
         int action = event.getAction();
         if (action == KeyEvent.ACTION_DOWN || action == KeyEvent.ACTION_UP) {
             int keyCode = event.getKeyCode();
-            XKeycode xKeycode = keycodeMap[keyCode];
+            XKeycode xKeycode = (keyCode >= 0 && keyCode < keycodeMap.length) ? keycodeMap[keyCode] : null;
             if (xKeycode == null) return false;
 
             if (action == KeyEvent.ACTION_DOWN) {
@@ -173,8 +166,6 @@ public class Keyboard {
         keycodeMap[KeyEvent.KEYCODE_7] = XKeycode.KEY_7;
         keycodeMap[KeyEvent.KEYCODE_8] = XKeycode.KEY_8;
         keycodeMap[KeyEvent.KEYCODE_9] = XKeycode.KEY_9;
-        keycodeMap[KeyEvent.KEYCODE_STAR] = XKeycode.KEY_8;
-        keycodeMap[KeyEvent.KEYCODE_POUND] = XKeycode.KEY_3;
         keycodeMap[KeyEvent.KEYCODE_COMMA] = XKeycode.KEY_COMMA;
         keycodeMap[KeyEvent.KEYCODE_PERIOD] = XKeycode.KEY_PERIOD;
         keycodeMap[KeyEvent.KEYCODE_SEMICOLON] = XKeycode.KEY_SEMICOLON;
@@ -183,40 +174,9 @@ public class Keyboard {
         keycodeMap[KeyEvent.KEYCODE_RIGHT_BRACKET] = XKeycode.KEY_BRACKET_RIGHT;
         keycodeMap[KeyEvent.KEYCODE_GRAVE] = XKeycode.KEY_GRAVE;
         keycodeMap[KeyEvent.KEYCODE_MINUS] = XKeycode.KEY_MINUS;
-        keycodeMap[KeyEvent.KEYCODE_PLUS] = XKeycode.KEY_EQUAL;
         keycodeMap[KeyEvent.KEYCODE_EQUALS] = XKeycode.KEY_EQUAL;
         keycodeMap[KeyEvent.KEYCODE_SLASH] = XKeycode.KEY_SLASH;
-        keycodeMap[KeyEvent.KEYCODE_AT] = XKeycode.KEY_2;
         keycodeMap[KeyEvent.KEYCODE_BACKSLASH] = XKeycode.KEY_BACKSLASH;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_DIVIDE] = XKeycode.KEY_KP_DIVIDE;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_MULTIPLY] = XKeycode.KEY_KP_MULTIPLY;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_SUBTRACT] = XKeycode.KEY_KP_SUBTRACT;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_ADD] = XKeycode.KEY_KP_ADD;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_DOT] = XKeycode.KEY_KP_DEL;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_0] = XKeycode.KEY_KP_0;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_1] = XKeycode.KEY_KP_1;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_2] = XKeycode.KEY_KP_2;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_3] = XKeycode.KEY_KP_3;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_4] = XKeycode.KEY_KP_4;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_5] = XKeycode.KEY_KP_5;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_6] = XKeycode.KEY_KP_6;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_7] = XKeycode.KEY_KP_7;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_8] = XKeycode.KEY_KP_8;
-        keycodeMap[KeyEvent.KEYCODE_NUMPAD_9] = XKeycode.KEY_KP_9;
-        keycodeMap[KeyEvent.KEYCODE_F1] = XKeycode.KEY_F1;
-        keycodeMap[KeyEvent.KEYCODE_F2] = XKeycode.KEY_F2;
-        keycodeMap[KeyEvent.KEYCODE_F3] = XKeycode.KEY_F3;
-        keycodeMap[KeyEvent.KEYCODE_F4] = XKeycode.KEY_F4;
-        keycodeMap[KeyEvent.KEYCODE_F5] = XKeycode.KEY_F5;
-        keycodeMap[KeyEvent.KEYCODE_F6] = XKeycode.KEY_F6;
-        keycodeMap[KeyEvent.KEYCODE_F7] = XKeycode.KEY_F7;
-        keycodeMap[KeyEvent.KEYCODE_F8] = XKeycode.KEY_F8;
-        keycodeMap[KeyEvent.KEYCODE_F9] = XKeycode.KEY_F9;
-        keycodeMap[KeyEvent.KEYCODE_F10] = XKeycode.KEY_F10;
-        keycodeMap[KeyEvent.KEYCODE_F11] = XKeycode.KEY_F11;
-        keycodeMap[KeyEvent.KEYCODE_F12] = XKeycode.KEY_F12;
-        keycodeMap[KeyEvent.KEYCODE_NUM_LOCK] = XKeycode.KEY_NUM_LOCK;
-        keycodeMap[KeyEvent.KEYCODE_CAPS_LOCK] = XKeycode.KEY_CAPS_LOCK;
         return keycodeMap;
     }
 
@@ -290,21 +250,6 @@ public class Keyboard {
         keyboard.setKeysyms(XKeycode.KEY_EQUAL.id, 61, 43);
         keyboard.setKeysyms(XKeycode.KEY_SLASH.id, 47, 63);
         keyboard.setKeysyms(XKeycode.KEY_BACKSLASH.id, 92, 124);
-        keyboard.setKeysyms(XKeycode.KEY_KP_DIVIDE.id, 65455, 65455);
-        keyboard.setKeysyms(XKeycode.KEY_KP_MULTIPLY.id, 65450, 65450);
-        keyboard.setKeysyms(XKeycode.KEY_KP_SUBTRACT.id, 65453, 65453);
-        keyboard.setKeysyms(XKeycode.KEY_KP_ADD.id, 65451, 65451);
-        keyboard.setKeysyms(XKeycode.KEY_KP_0.id, 65456, 65438);
-        keyboard.setKeysyms(XKeycode.KEY_KP_1.id, 65457, 65436);
-        keyboard.setKeysyms(XKeycode.KEY_KP_2.id, 65458, 65433);
-        keyboard.setKeysyms(XKeycode.KEY_KP_3.id, 65459, 65459);
-        keyboard.setKeysyms(XKeycode.KEY_KP_4.id, 65460, 65430);
-        keyboard.setKeysyms(XKeycode.KEY_KP_5.id, 65461, 65461);
-        keyboard.setKeysyms(XKeycode.KEY_KP_6.id, 65462, 65432);
-        keyboard.setKeysyms(XKeycode.KEY_KP_7.id, 65463, 65429);
-        keyboard.setKeysyms(XKeycode.KEY_KP_8.id, 65464, 65431);
-        keyboard.setKeysyms(XKeycode.KEY_KP_9.id, 65465, 65465);
-        keyboard.setKeysyms(XKeycode.KEY_KP_DEL.id, 65439, 0);
         keyboard.setKeysyms(XKeycode.KEY_F1.id, 65470, 0);
         keyboard.setKeysyms(XKeycode.KEY_F2.id, 65471, 0);
         keyboard.setKeysyms(XKeycode.KEY_F3.id, 65472, 0);
@@ -321,34 +266,18 @@ public class Keyboard {
     }
 
     public static boolean isModifier(byte keycode) {
-        return
-            keycode == XKeycode.KEY_SHIFT_L.id ||
-            keycode == XKeycode.KEY_SHIFT_R.id ||
-            keycode == XKeycode.KEY_CTRL_L.id ||
-            keycode == XKeycode.KEY_CTRL_R.id ||
-            keycode == XKeycode.KEY_ALT_L.id ||
-            keycode == XKeycode.KEY_ALT_R.id ||
-            keycode == XKeycode.KEY_CAPS_LOCK.id ||
-            keycode == XKeycode.KEY_NUM_LOCK.id
-        ;
+        return keycode == XKeycode.KEY_SHIFT_L.id || keycode == XKeycode.KEY_SHIFT_R.id ||
+               keycode == XKeycode.KEY_CTRL_L.id || keycode == XKeycode.KEY_CTRL_R.id ||
+               keycode == XKeycode.KEY_ALT_L.id || keycode == XKeycode.KEY_ALT_R.id ||
+               keycode == XKeycode.KEY_CAPS_LOCK.id || keycode == XKeycode.KEY_NUM_LOCK.id;
     }
 
     public static int getModifierFlag(byte keycode) {
-        if (keycode == XKeycode.KEY_SHIFT_L.id || keycode == XKeycode.KEY_SHIFT_R.id) {
-            return 1;
-        }
-        else if (keycode == XKeycode.KEY_CAPS_LOCK.id) {
-            return 2;
-        }
-        else if (keycode == XKeycode.KEY_CTRL_L.id || keycode == XKeycode.KEY_CTRL_R.id) {
-            return 4;
-        }
-        else if (keycode == XKeycode.KEY_ALT_L.id || keycode == XKeycode.KEY_ALT_R.id) {
-            return 8;
-        }
-        else if (keycode == XKeycode.KEY_NUM_LOCK.id) {
-            return 16;
-        }
+        if (keycode == XKeycode.KEY_SHIFT_L.id || keycode == XKeycode.KEY_SHIFT_R.id) return 1;
+        if (keycode == XKeycode.KEY_CAPS_LOCK.id) return 2;
+        if (keycode == XKeycode.KEY_CTRL_L.id || keycode == XKeycode.KEY_CTRL_R.id) return 4;
+        if (keycode == XKeycode.KEY_ALT_L.id || keycode == XKeycode.KEY_ALT_R.id) return 8;
+        if (keycode == XKeycode.KEY_NUM_LOCK.id) return 16;
         return 0;
     }
 

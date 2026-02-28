@@ -98,55 +98,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/graphics_driver" />
 
-        <Spinner
-            style="@style/ComboBox"
-            android:layout_width="match_parent"
-            android:id="@+id/SGraphicsDriver"
-            android:entries="@array/graphics_driver_entries" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/dxwrapper" />
-
-            <ImageView
-                android:id="@+id/BTHelpDXWrapper"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_marginLeft="4dp"
-                android:src="@drawable/icon_help"
-                app:tint="#e0e0e0" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <Spinner
-                style="@style/ComboBox"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:id="@+id/SDXWrapper"
-                android:entries="@array/dxwrapper_entries" />
-
-            <ImageButton
-                style="@style/ListMenuButton"
-                android:id="@+id/BTDXWrapperConfig"
-                android:src="@drawable/icon_settings"
-                android:visibility="gone" />
-        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -255,38 +207,7 @@
             android:orientation="vertical"
             android:visibility="gone">
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp">
 
-                <LinearLayout style="@style/FieldSet">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/box86_preset" />
-
-                    <Spinner
-                        style="@style/ComboBox"
-                        android:id="@+id/SBox86Preset"
-                        android:layout_width="match_parent" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/box64_preset" />
-
-                    <Spinner
-                        style="@style/ComboBox"
-                        android:id="@+id/SBox64Preset"
-                        android:layout_width="match_parent" />
-                </LinearLayout>
-
-                <TextView
-                    style="@style/FieldSetLabel"
-                    android:background="#ffffff"
-                    android:text="@string/box86_box64" />
-            </FrameLayout>
 
             <FrameLayout
                 android:layout_width="match_parent"

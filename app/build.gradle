@@ -6,25 +6,30 @@ android {
     defaultConfig {
         applicationId 'com.winlator'
         minSdkVersion 26
-        targetSdkVersion 28
+        targetSdkVersion 30
         versionCode 16
         versionName "7.1"
     }
 
     buildTypes {
         debug {
+            minifyEnabled false // Changed to false for debugging
+            // proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro' // Commented out
+
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+        release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
 
             ndk {
-                abiFilters 'arm64-v8a', 'armeabi-v7a'
+                abiFilters 'arm64-v8a'
             }
         }
     }
 
-    lintOptions {
-        checkReleaseBuilds false
-    }
 
     ndkVersion '22.1.7171670'
 
@@ -33,6 +38,15 @@ android {
             version '3.22.1'
             path 'src/main/cpp/CMakeLists.txt'
         }
+    }
+    namespace 'com.winlator'
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+    lint {
+        checkReleaseBuilds false
     }
 }
 

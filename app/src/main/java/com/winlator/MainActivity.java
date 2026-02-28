@@ -63,8 +63,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (editInputControls) {
             selectedProfileId = intent.getIntExtra("selected_profile_id", 0);
             actionBar.setHomeAsUpIndicator(R.drawable.icon_action_bar_back);
-            onNavigationItemSelected(navigationView.getMenu().findItem(R.id.main_menu_input_controls));
-            navigationView.setCheckedItem(R.id.main_menu_input_controls);
+            // onNavigationItemSelected(navigationView.getMenu().findItem(R.id.main_menu_input_controls)); // Removed this line
+            navigationView.setCheckedItem(R.id.main_menu_containers);
         }
         else {
             int selectedMenuItemId = intent.getIntExtra("selected_menu_item_id", 0);
@@ -155,9 +155,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             case R.id.main_menu_containers:
                 show(new ContainersFragment());
                 break;
-            case R.id.main_menu_input_controls:
-                show(new InputControlsFragment(selectedProfileId));
-                break;
+            // case R.id.main_menu_input_controls: // Removed this case
+            //     show(new InputControlsFragment(selectedProfileId)); // Removed this line
+            //     break;
             case R.id.main_menu_settings:
                 show(new SettingsFragment());
                 break;
@@ -193,13 +193,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             String creditsAndThirdPartyAppsHTML = String.join("<br />",
                 "Ubuntu RootFs (<a href=\"https://releases.ubuntu.com/focal\">Focal Fossa</a>)",
                 "Wine (<a href=\"https://www.winehq.org\">winehq.org</a>)",
-                "Box86/Box64 by <a href=\"https://github.com/ptitSeb\">ptitseb</a>",
-                "PRoot (<a href=\"https://proot-me.github.io\">proot-me.github.io</a>)",
-                "Mesa (Turnip/Zink/VirGL) (<a href=\"https://www.mesa3d.org\">mesa3d.org</a>)",
-                "DXVK (<a href=\"https://github.com/doitsujin/dxvk\">github.com/doitsujin/dxvk</a>)",
-                "VKD3D (<a href=\"https://gitlab.winehq.org/wine/vkd3d\">gitlab.winehq.org/wine/vkd3d</a>)",
-                "D8VK (<a href=\"https://github.com/AlpyneDreams/d8vk\">github.com/AlpyneDreams/d8vk</a>)",
-                "CNC DDraw (<a href=\"https://github.com/FunkyFr3sh/cnc-ddraw\">github.com/FunkyFr3sh/cnc-ddraw</a>)"
+                "PRoot (<a href=\"https://proot-me.github.io\">proot-me.github.io</a>)"
             );
 
             TextView tvCreditsAndThirdPartyApps = dialog.findViewById(R.id.TVCreditsAndThirdPartyApps);

@@ -139,12 +139,9 @@ public class ContainersFragment extends Fragment {
             listItemMenu.setOnMenuItemClickListener((menuItem) -> {
                 switch (menuItem.getItemId()) {
                     case R.id.container_run:
-                        if (!XrActivity.isSupported()) {
-                            Intent intent = new Intent(context, XServerDisplayActivity.class);
-                            intent.putExtra("container_id", container.id);
-                            context.startActivity(intent);
-                        }
-                        else XrActivity.openIntent(getActivity(), container.id, null);
+                        Intent intent = new Intent(getActivity(), XServerDisplayActivity.class);
+                        intent.putExtra("container_id", container.id);
+                        getActivity().startActivity(intent);
                         break;
                     case R.id.container_edit:
                         FragmentManager fragmentManager = getParentFragmentManager();
